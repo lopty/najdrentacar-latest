@@ -39,6 +39,18 @@
       ],
       "port": 4173,
       "url": "http://127.0.0.1:4173"
+    },
+    {
+      "name": "nxtstar-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/Lopty/Desktop/App/Nxtstar-Website",
+        "run",
+        "preview"
+      ],
+      "port": 4190,
+      "autoPort": true
     }
   ]
 }
