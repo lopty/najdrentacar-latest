@@ -1,4 +1,7 @@
 import React from 'react';
+import { AUDIENCE_PAGES, HUBS } from './content/audiences';
+import { NATIVE_PAGES } from './content/native';
+import { AudiencePageView, HubView, NativePageView } from './pages/audiences';
 import { INDIA_RESOURCE, IndiaResource } from './pages/india-resource';
 import { BUSINESS, SITE_URL, aed } from './site/business';
 import {
@@ -28,6 +31,9 @@ export interface Route {
   ogImage?: string;
   ogType?: 'website' | 'article';
   jsonLd: object[];
+  /** Page language when it is not English, and its versions in other languages. */
+  lang?: string;
+  alternates?: { lang: string; path: string }[];
   render: () => React.ReactElement;
 }
 
@@ -66,8 +72,8 @@ const staticRoutes: Route[] = [
   ),
   {
     path: '/',
-    title: 'Najd Rent a Car Dubai | Car Rental Since 2002',
-    description: `Car rental in Dubai since 2002. Monthly economy cars, family SUVs and daily luxury rentals. Explore model-year rates and 5+ month options with Najd.`,
+    title: 'Car Rental Dubai | Najd Rent a Car, Since 2002',
+    description: `Rent a car in Dubai from a company licensed since 2002. Economy cars from AED 1,400 a month, family SUVs and daily luxury car rental.`,
     jsonLd: [
       organizationSchema(),
       {
@@ -191,7 +197,30 @@ const guideRoutes: Route[] = GUIDES.map((guide) =>
 );
 
 const indiaResource = page(INDIA_RESOURCE.path, INDIA_RESOURCE.title, INDIA_RESOURCE.description, [HOME, {name: 'Appointment transport', path: INDIA_RESOURCE.path}], crumbs => <IndiaResource crumbs={crumbs} />, [faqSchema(INDIA_RESOURCE.faqs), articleSchema({headline: INDIA_RESOURCE.h1, description: INDIA_RESOURCE.description, path: INDIA_RESOURCE.path, updated: '2026-11-24'})], {ogType:'article'});
-export const ROUTES: Route[] = [indiaResource, ...staticRoutes, ...categoryRoutes, ...carRoutes, ...guideRoutes];
+const alternatesFor = (enPath: string) => {
+  const native = NATIVE_PAGES.find((n) => n.enPath === enPath);
+  return native ? [{ lang: 'en', path: enPath }, { lang: native.lang, path: native.path }, { lang: 'x-default', path: enPath }] : undefined;
+};
+
+const hubRoutes: Route[] = HUBS.map((hub) =>
+  page(hub.path, hub.title, hub.description, [HOME, { name: hub.navLabel, path: hub.path }],
+    (crumbs) => <HubView hub={hub} crumbs={crumbs} />, [webPageSchema('CollectionPage', hub.h1, hub.path)]),
+);
+
+const audienceRoutes: Route[] = AUDIENCE_PAGES.map((p) => {
+  const hub = HUBS.find((h) => p.path.startsWith(h.path))!;
+  return page(p.path, p.title, p.description, [HOME, { name: hub.navLabel, path: hub.path }, { name: p.navLabel, path: p.path }],
+    (crumbs) => <AudiencePageView page={p} crumbs={crumbs} />,
+    [webPageSchema('WebPage', p.h1, p.path), faqSchema(p.faqs)], { alternates: alternatesFor(p.path) });
+});
+
+const nativeRoutes: Route[] = NATIVE_PAGES.map((n) =>
+  page(n.path, n.title, n.description, [HOME, { name: n.h1, path: n.path }],
+    () => <NativePageView page={n} />,
+    [faqSchema(n.faqs)], { lang: n.lang, alternates: alternatesFor(n.enPath) }),
+);
+
+export const ROUTES: Route[] = [indiaResource, ...staticRoutes, ...categoryRoutes, ...carRoutes, ...guideRoutes, ...hubRoutes, ...audienceRoutes, ...nativeRoutes];
 
 export const NOT_FOUND: Route = {
   path: '/404/',

@@ -164,7 +164,9 @@ for (const [url, html] of pages) {
   const text = decode(main);
   if (/[—–]/.test(text)) fail('copy', `${url} contains an em dash or en dash in page copy`);
   for (const word of BANNED) if (html.includes(word)) fail('facts', `${url} contains banned or unverified text "${word}"`);
-  if (text.split(' ').length < 150) fail('thin', `${url} has only ${text.split(' ').length} words in <main>`);
+  // Chinese has no spaces between words, so count characters there.
+  if (/<html lang="zh"/.test(html)) { if (text.length < 300) fail('thin', url + ' has only ' + text.length + ' characters in <main>'); }
+  else if (text.split(' ').length < 150) fail('thin', `${url} has only ${text.split(' ').length} words in <main>`);
 
   // Repeated long text blocks across pages
   for (const m of main.matchAll(/<(p|li|dd)\b[^>]*>([\s\S]*?)<\/\1>/g)) {

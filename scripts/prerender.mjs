@@ -31,7 +31,8 @@ function head(route, { noindex = false } = {}) {
     `<meta property="og:description" content="${esc(route.description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:image" content="${esc(image)}" />`,
-    `<meta property="og:locale" content="en_AE" />`,
+    `<meta property="og:locale" content="${{ ar: 'ar_AE', de: 'de_DE', fr: 'fr_FR', ru: 'ru_RU', zh: 'zh_CN' }[route.lang] ?? 'en_AE'}" />`,
+    ...(route.alternates ?? []).map((a) => `<link rel="alternate" hreflang="${a.lang}" href="${esc(SITE_URL + a.path)}" />`),
     `<meta name="twitter:card" content="summary_large_image" />`,
     ...route.jsonLd.map(
       (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
@@ -41,7 +42,8 @@ function head(route, { noindex = false } = {}) {
 }
 
 function writePage(file, route, opts) {
-  const html = template.replace('<!--app-head-->', head(route, opts)).replace('<!--app-html-->', renderRoute(route));
+  let html = template.replace('<!--app-head-->', head(route, opts)).replace('<!--app-html-->', renderRoute(route));
+  if (route.lang) html = html.replace(/<html lang="[^"]*"/, `<html lang="${route.lang}"`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
 }
@@ -130,7 +132,7 @@ const llms = `# ${BUSINESS.name}
 - Parent group: ${BUSINESS.group}, established ${BUSINESS.groupFoundingYear}
 - Founder and CEO: ${BUSINESS.founder}
 - Fleet size: ${BUSINESS.fleetSize} vehicles
-- Delivery: cars can be delivered to the customer; arrangements are confirmed at booking
+- Delivery: free anywhere in Dubai
 
 ## Company and trust pages
 

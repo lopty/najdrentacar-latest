@@ -37,7 +37,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Do you deliver rental cars?',
-    a: 'Yes. Najd delivers cars. Tell us the address and time you need the car and we will confirm the delivery arrangements when you book.',
+    a: 'Yes, and delivery is free anywhere in Dubai. Tell us the address and time you need the car.',
   },
   {
     q: 'When is the Najd Rent a Car office open?',
@@ -73,7 +73,7 @@ export const HomePage: React.FC = () => {
           <div className="hero-copy">
             <span className="hero-eyebrow"><span /> NAJD RENT A CAR · DUBAI</span>
             <h1>Car rental in Dubai.<br /><em>A class of its own.</em></h1>
-            <p>Luxury, monthly and corporate car rental for journeys across Dubai. Based in Al Quoz since 2002, with delivery available by arrangement.</p>
+            <p>Luxury, monthly and corporate car rental for journeys across Dubai. Based in Al Quoz since 2002, with free delivery anywhere in Dubai.</p>
             <div className="hero-actions"><a href="/luxury-car-rental-dubai/" className="hero-primary">Explore luxury cars <span aria-hidden="true">↗</span></a><a href="/monthly-car-rental-dubai/" className="hero-secondary">Monthly rentals <span aria-hidden="true">→</span></a></div>
             <div className="hero-footnote"><span>EST. {BUSINESS.foundingYear}</span><span>Al Quoz, Dubai</span><a href="/licence/">Licensed. Established. Local.</a></div>
           </div>
@@ -84,8 +84,8 @@ export const HomePage: React.FC = () => {
           </div>
         </Container>
       </section>
-      <div className="service-ribbon"><Container><span><BadgeCheck aria-hidden="true" /> Serving Dubai since {BUSINESS.foundingYear}</span><span><BadgeCheck aria-hidden="true" /> Car delivery available</span><span><BadgeCheck aria-hidden="true" /> Monthly &amp; long-term options</span></Container></div>
-      <section className="booking-intro"><Container><div><span className="eyebrow">YOUR NEXT DRIVE, MADE SIMPLE</span><h2>Choose it. Book it.<br />Make it yours.</h2></div><ol><li><span>01</span><h3>Find your car</h3><p>Explore the fleet and choose the model, year and rental term that fit your plans.</p></li><li><span>02</span><h3>Talk to Najd</h3><p>Send your dates on WhatsApp. We confirm availability, the rate and your rental details.</p></li><li><span>03</span><h3>Start your journey</h3><p>Agree your collection or delivery, complete the handover and get on the road.</p></li></ol></Container></section>
+      <div className="service-ribbon"><Container><span><BadgeCheck aria-hidden="true" /> Serving Dubai since {BUSINESS.foundingYear}</span><span><BadgeCheck aria-hidden="true" /> Free delivery in Dubai</span><span><BadgeCheck aria-hidden="true" /> Monthly &amp; long-term options</span></Container></div>
+      <section className="booking-intro"><Container><div><span className="eyebrow">YOUR NEXT DRIVE, MADE SIMPLE</span><h2>Choose it. Book it.<br />Make it yours.</h2></div><ol><li><span>01</span><h3>Find your car</h3><p>Explore the fleet and choose the model, year and rental term that fit your plans.</p></li><li><span>02</span><h3>Talk to Najd</h3><p>Send your dates on WhatsApp. We confirm availability, the rate and your rental details.</p></li><li><span>03</span><h3>Start your journey</h3><p>Choose free delivery in Dubai or collection, complete the handover and get on the road.</p></li></ol></Container></section>
 
       <Container>
         <Section>
@@ -98,6 +98,17 @@ export const HomePage: React.FC = () => {
             </a>
           </p>
         </Section>
+        <Section>
+          <H2>Find your kind of rental</H2>
+          <LinkCards
+            links={[
+              { href: '/business-car-rental/', label: 'Business car rental by industry', note: 'Real estate, travel, hotels and more' },
+              { href: '/occasions/', label: 'Seasons and occasions', note: 'Summer, weddings, Eid, road trips' },
+              { href: '/visitors/', label: 'Visitors by country', note: 'Licence rules and pages in your language' },
+            ]}
+          />
+        </Section>
+
         <Section>
           <H2>Rent by category</H2>
           <LinkCards
@@ -142,7 +153,7 @@ export const HomePage: React.FC = () => {
 
         <Section>
           <H2>Plan your rental across Dubai</H2>
-          <Prose paragraphs={['Our Al Quoz office is the starting point for services across Dubai. Tell us where you need the car, when you need it and how you plan to use it. We confirm delivery arrangements and the quote for your booking.']} />
+          <Prose paragraphs={['Our Al Quoz office is the starting point for services across Dubai. Tell us where you need the car, when you need it and how you plan to use it. Delivery is free anywhere in Dubai, and we confirm the quote for your booking.']} />
           <div className="mt-5">
             <LinkCards links={[
               { href: '/guides/corporate-fleet-rental-quote-dubai/', label: 'Request a corporate fleet quote', note: 'Vehicle mix, drivers and contract questions' },
@@ -261,7 +272,7 @@ export function carFaqs(car: Car) {
   faqs.push(
     { q: `What mileage is included with the ${name}?`, a: `${name} monthly rentals include 4,500 km per month.${car.rates?.day ? ' Daily rentals include 250 km per day.' : ''} Ask for the excess-kilometre charge and any weekly allowance in the written quote before reserving.` },
     { q: `Does the ${name} have a long-term rate?`, a: car.rates?.longTerm ? `The ${name}${car.modelYear && !car.slug.endsWith('-2027') ? ` ${car.modelYear}` : ''} starts at ${aed(car.rates.longTerm)} per month for rentals of five months or more. That is a monthly charge; confirm the model year, total commitment and early-return conditions.` : `Ask Najd for a ${name} quote covering five months or more. No long-term price is published for this model, so do not assume a discount or multiply another model's rate.` },
-    { q: `Can Najd deliver the ${name}?`, a: `Yes, delivery can be arranged for the ${name}. Send your dates and delivery address on WhatsApp, then confirm vehicle availability, timing and any delivery charge before booking.` },
+    { q: `Can Najd deliver the ${name}?`, a: `Yes, we deliver the ${name} free anywhere in Dubai. Send your dates and delivery address on WhatsApp, then confirm vehicle availability and timing before booking.` },
   );
   return faqs;
 }
@@ -462,7 +473,7 @@ export const CategoryPageView: React.FC<{ category: CategoryPage; crumbs: Crumb[
 
       {category.showRateTable && (
         <Section>
-          <H2>Monthly rate comparison</H2>
+          <H2>Rate comparison</H2>
           <RateTable cars={category.cars} />
         </Section>
       )}

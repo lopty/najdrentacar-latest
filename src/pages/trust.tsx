@@ -103,7 +103,7 @@ export const AboutPage: React.FC<{ crumbs: Crumb[] }> = ({ crumbs }) => (
             'Staff and business transport support.',
             'Executive transport for visiting management and guests.',
             'Event and delegation transport when required.',
-            'Car delivery to your location.',
+            'Free car delivery anywhere in Dubai.',
           ]}
         />
         <div className="mt-6">

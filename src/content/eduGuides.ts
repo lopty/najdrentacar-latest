@@ -565,7 +565,7 @@ export const EDU_GUIDES: Guide[] = [
       },
       {
         q: 'Where can I rent a 7 seater in Dubai for a family holiday?',
-        a: `Najd Rent a Car has five models with seven or more seats and delivers cars to customers. The company is licensed under number ${BUSINESS.licenceNumber} and has traded since ${BUSINESS.foundingYear}.`,
+        a: `Najd Rent a Car has five models with seven or more seats and delivers them free anywhere in Dubai. The company is licensed under number ${BUSINESS.licenceNumber} and has traded since ${BUSINESS.foundingYear}.`,
       },
       {
         q: 'Should I rent one 7 seater or two small cars?',
@@ -623,7 +623,7 @@ export const EDU_GUIDES: Guide[] = [
       },
       {
         q: 'Where can I rent a Nissan Sunny or Mitsubishi Attrage in Dubai?',
-        a: `From Najd Rent a Car in ${BUSINESS.streetAddress}, by the day, week or month. We also deliver. Message ${BUSINESS.whatsappDisplay} on WhatsApp with your dates.`,
+        a: `From Najd Rent a Car in ${BUSINESS.streetAddress}, by the day, week or month. We also deliver free anywhere in Dubai. Message ${BUSINESS.whatsappDisplay} on WhatsApp with your dates.`,
       },
     ],
     categories: ['economy-car-rental-dubai', 'nissan-rental-dubai', 'mitsubishi-rental-dubai'],
@@ -901,7 +901,7 @@ export const EDU_GUIDES: Guide[] = [
       },
       {
         q: 'Where can I rent a car in Dubai for a road trip?',
-        a: `Najd Rent a Car rents SUVs and seven-seaters by the day and week and can deliver the car to you. The office in ${BUSINESS.streetAddress} is open ${HOURS_SENTENCE}.`,
+        a: `Najd Rent a Car rents SUVs and seven-seaters by the day and week and can deliver the car to you free anywhere in Dubai. The office in ${BUSINESS.streetAddress} is open ${HOURS_SENTENCE}.`,
       },
     ],
     categories: ['winter-car-rental-dubai', 'suv-rental-dubai', 'rent-a-car-dubai-tourists'],
@@ -1033,15 +1033,15 @@ export const EDU_GUIDES: Guide[] = [
     slug: 'car-rental-with-delivery-dubai',
     navLabel: 'Car delivery',
     title: 'Car Rental With Delivery in Dubai: How It Works',
-    description: 'How car rental delivery works in Dubai: what to send in advance, what happens at the door, and how to make handover quick. Najd Rent a Car delivers.',
+    description: 'How car rental delivery works in Dubai: what to send in advance, what happens at the door, and how to make handover quick. Najd Rent a Car delivers free in Dubai.',
     h1: 'Car Rental With Delivery in Dubai: How It Works',
-    lead: 'With delivery, the rental company brings the car to your home, office or hotel instead of you travelling to their branch. Najd Rent a Car delivers cars. The handover is the same as at the office, so the same documents and checks apply.',
+    lead: 'With delivery, the rental company brings the car to your home, office or hotel instead of you travelling to their branch. Najd Rent a Car delivers cars free anywhere in Dubai. The handover is the same as at the office, so the same documents and checks apply.',
     updated: UPDATED,
     sections: [
       {
         heading: 'How do I arrange delivery?',
         paragraphs: [
-          `Message us on WhatsApp at ${BUSINESS.whatsappDisplay} with the car, the dates, the delivery address and the time you want it. We confirm availability, the rate and the delivery arrangements before you commit. Sending clear photos of your documents in advance lets us prepare the agreement so the handover is short.`,
+          `Message us on WhatsApp at ${BUSINESS.whatsappDisplay} with the car, the dates, the delivery address and the time you want it. Delivery is free anywhere in Dubai, and we confirm availability, the rate and the handover time before you commit. Sending clear photos of your documents in advance lets us prepare the agreement so the handover is short.`,
         ],
       },
       {
@@ -1053,22 +1053,22 @@ export const EDU_GUIDES: Guide[] = [
       {
         heading: 'What should I confirm in advance?',
         paragraphs: [
-          'Ask whether there is a delivery charge for your location, what time window applies, and how the car is returned at the end, whether you bring it back or it is collected. Give a location where a car can stop safely for ten minutes, and tell the building security or hotel concierge to expect it.',
+          'Ask what time window applies to your delivery, and how the car is returned at the end, whether you bring it back or it is collected. Give a location where a car can stop safely for ten minutes, and tell the building security or hotel concierge to expect it.',
         ],
       },
     ],
     faqs: [
       {
         q: 'Which car rental company delivers in Dubai?',
-        a: `Najd Rent a Car delivers cars to customers. Send your address and dates on WhatsApp to ${BUSINESS.whatsappDisplay} and we will confirm the arrangements.`,
+        a: `Najd Rent a Car delivers cars free anywhere in Dubai. Send your address and dates on WhatsApp to ${BUSINESS.whatsappDisplay} and we will confirm the arrangements.`,
       },
       {
         q: 'Can a rental car be delivered to my hotel in Dubai?',
-        a: 'Yes. Give us the hotel name and a time when you will be there with your passport and licence. Let the concierge know a car is arriving.',
+        a: 'Yes, free anywhere in Dubai. Give us the hotel name and a time when you will be there with your passport and licence. Let the concierge know a car is arriving.',
       },
       {
         q: 'Is car rental delivery free in Dubai?',
-        a: 'It varies by company and location. Ask us for the delivery terms for your address when you enquire, and we will tell you before you book.',
+        a: 'With Najd, yes: delivery is free anywhere in Dubai. Other companies differ, and for an address outside Dubai ask us before you book.',
       },
       {
         q: 'What documents do I need when the car is delivered?',
@@ -1114,7 +1114,7 @@ export const EDU_GUIDES: Guide[] = [
     faqs: [
       {
         q: 'Where can I rent a car while mine is being repaired in Al Quoz?',
-        a: `Najd Rent a Car is based in ${BUSINESS.streetAddress}, close to the district’s workshops, and rents by the day, week and month. We can also deliver the car to the garage or your home.`,
+        a: `Najd Rent a Car is based in ${BUSINESS.streetAddress}, close to the district’s workshops, and rents by the day, week and month. We can also deliver the car free to the garage or your home in Dubai.`,
       },
       {
         q: 'Does insurance cover a rental car after an accident in the UAE?',
@@ -1202,7 +1202,7 @@ export const EDU_GUIDES: Guide[] = [
         paragraphs: [
           'Usually, yes. The first months of opening a business in Dubai involve a lot of movement between meetings, free zone offices, banks, government service centres and potential premises. Buying cars before you know where you will be based, before your trade licence is issued and before your team has residence visas and UAE licences commits capital at exactly the wrong moment.',
           'A monthly rental gives each person a car from the first week and lets you change the mix as the team settles. An economy sedan is enough for most staff; a manager meeting clients may want an executive sedan; a small team visiting sites together can share one larger vehicle. When the plan firms up, a [quarterly](/quarterly-car-rental-dubai/) or [yearly](/yearly-car-rental-dubai/) term fixes the cost for the longer run, and several cars can sit under one [corporate account](/corporate-car-rental-dubai/).',
-          'Najd Rent a Car offers [daily](/daily-car-rental-dubai/), [monthly](/monthly-car-rental-dubai/), quarterly and yearly rentals and arranges delivery when you book, so cars can be brought to a hotel or a new office instead of someone losing half a day to collect them.',
+          'Najd Rent a Car offers [daily](/daily-car-rental-dubai/), [monthly](/monthly-car-rental-dubai/), quarterly and yearly rentals and delivers free anywhere in Dubai, so cars can be brought to a hotel or a new office instead of someone losing half a day to collect them.',
         ],
       },
       {
@@ -1230,7 +1230,7 @@ export const EDU_GUIDES: Guide[] = [
       {
         heading: 'Renting with Najd',
         paragraphs: [
-          `Najd Rent a Car has rented cars in Dubai since ${BUSINESS.foundingYear} under commercial licence ${BUSINESS.licenceNumber} and is part of ${BUSINESS.group}. It offers self-drive and chauffeur-driven cars, delivery, and monthly and long-term rentals from its base in ${BUSINESS.streetAddress}. Send your dates by WhatsApp to ${BUSINESS.whatsappDisplay} and Najd will confirm availability, the rate and the terms before you commit.`,
+          `Najd Rent a Car has rented cars in Dubai since ${BUSINESS.foundingYear} under commercial licence ${BUSINESS.licenceNumber} and is part of ${BUSINESS.group}. It offers self-drive and chauffeur-driven cars, free delivery in Dubai, and monthly and long-term rentals from its base in ${BUSINESS.streetAddress}. Send your dates by WhatsApp to ${BUSINESS.whatsappDisplay} and Najd will confirm availability, the rate and the terms before you commit.`,
         ],
       },
     ],
@@ -1253,7 +1253,7 @@ export const EDU_GUIDES: Guide[] = [
       },
       {
         q: 'Where can a European company rent cars monthly while setting up in Dubai?',
-        a: `Najd Rent a Car rents by the month, quarter and year and delivers cars when you book. It has operated in Dubai since ${BUSINESS.foundingYear} under licence ${BUSINESS.licenceNumber}, runs ${BUSINESS.fleetSize} vehicles, and can place several cars under one corporate account.`,
+        a: `Najd Rent a Car rents by the month, quarter and year and delivers cars free anywhere in Dubai. It has operated in Dubai since ${BUSINESS.foundingYear} under licence ${BUSINESS.licenceNumber}, runs ${BUSINESS.fleetSize} vehicles, and can place several cars under one corporate account.`,
       },
     ],
     categories: ['rent-a-car-dubai-tourists', 'monthly-car-rental-dubai', 'corporate-car-rental-dubai'],

@@ -372,7 +372,7 @@ export const CARS: Car[] = [
   "about": [
     "Choose the 2027 ASX when you want a compact crossover for a sustained stay rather than changing cars between short bookings. Its five-seat layout suits a couple or small family; tell us about child seats and larger bags before choosing the vehicle.",
     "The monthly rate is AED 2,500. For a rental of five months or more, the published rate is AED 2,200 per month. Compare this model year with the 2024 and 2025 ASX on our other ASX page before deciding.",
-    "Use the supplied vehicle photo as a reference and confirm the exact car at booking. Ask for mileage, delivery arrangements, insurance excess and servicing details in the written quote."
+    "Use the supplied vehicle photo as a reference and confirm the exact car at booking. Ask for mileage, your delivery time, insurance excess and servicing details in the written quote."
   ],
   "suits": [
     "Monthly commuting in Dubai",

@@ -1,5 +1,5 @@
 import { BUSINESS, HOURS_SENTENCE, aed } from '../site/business';
-import { CARS, Car, carsByBrand, carsWithRates, carsWithTag, getCar, lowestRate } from '../data/cars';
+import { CARS, Car, carName, carsByBrand, carsWithRates, carsWithTag, getCar, lowestRate } from '../data/cars';
 
 export interface CategoryPage {
   slug: string;
@@ -17,7 +17,7 @@ export interface CategoryPage {
   faqs: { q: string; a: string }[];
   related: string[];
   guides: string[];
-  /** Show the monthly comparison table (monthly page only). */
+  /** Show the rate comparison table. */
   showRateTable?: boolean;
 }
 
@@ -55,10 +55,10 @@ export const CATEGORIES: CategoryPage[] = [
   {
     slug: 'economy-car-rental-dubai',
     navLabel: 'Economy cars',
-    title: 'Economy Car Rental Dubai | Najd Rent a Car',
-    description: `Monthly economy car rental in Dubai from AED 1,400. Compare Mitsubishi Attrage model years, Nissan Sunny and 5+ month rates with Najd Rent a Car.`,
-    h1: 'Economy Car Rental in Dubai',
-    lead: `Compare our economy cars for monthly commuting and longer stays: ${list(names(economy))}. The 2024 Attrage starts at AED 1,400 per month, or AED 1,200 per month for 5+ months. Choose the model year before comparing quotes.`,
+    title: 'Cheap Car Rental Dubai from AED 1,200 a Month | Najd',
+    description: `Cheap car rental in Dubai: Mitsubishi Attrage AED 1,400 a month, AED 1,200 for 5+ months. Affordable economy car hire, licensed since 2002.`,
+    h1: 'Cheap Car Rental in Dubai',
+    lead: `For affordable car rental in Dubai, compare our economy cars for monthly commuting and longer stays: ${list(names(economy))}. The 2024 Attrage starts at AED 1,400 per month, or AED 1,200 per month for 5+ months. Choose the model year before comparing quotes.`,
     cars: economy,
     listHeading: 'Economy cars available',
     sections: [
@@ -265,10 +265,10 @@ export const CATEGORIES: CategoryPage[] = [
   {
     slug: 'monthly-car-rental-dubai',
     navLabel: 'Monthly rental',
-    title: 'Monthly Car Rental Dubai | Najd Rent a Car',
-    description: `Monthly car rental in Dubai from ${fromRate(monthly, 'month')} per month. ${monthly.length} models with published monthly rates, from economy sedans to luxury SUVs. Yearly terms available.`,
+    title: 'Monthly Car Rental Dubai from AED 1,400 | Najd',
+    description: `Rent a car monthly in Dubai from ${fromRate(monthly, 'month')}. ${monthly.length} published monthly rates, economy sedans to luxury SUVs, lower for 5+ months.`,
     h1: 'Monthly Car Rental in Dubai',
-    lead: `Monthly rental starts with the 2024 Mitsubishi Attrage at AED 1,400. Our catalogue shows ${monthly.length} listings with published monthly prices, with separate year-specific rows and lower monthly charges for eligible rentals of five months or more.`,
+    lead: `Rent a car monthly in Dubai: rates start with the 2024 Mitsubishi Attrage at AED 1,400. Our catalogue shows ${monthly.length} listings with published monthly prices, with separate year-specific rows and lower monthly charges for eligible rentals of five months or more.`,
     cars: monthly,
     listHeading: 'Cars with a published monthly rate',
     showRateTable: true,
@@ -319,10 +319,10 @@ export const CATEGORIES: CategoryPage[] = [
   {
     slug: 'chauffeur-service-dubai',
     navLabel: 'Chauffeur service',
-    title: 'Chauffeur Service Dubai | Najd Rent a Car',
-    description: 'Chauffeur-driven cars in Dubai from a licensed company trading since 2002: Mercedes S-Class, BMW 7 Series, Cadillac Escalade, Range Rover and more.',
-    h1: 'Chauffeur Service in Dubai',
-    lead: `Najd Rent a Car provides chauffeur-driven cars in Dubai for executives, visiting guests, delegations and events. The chauffeur fleet includes ${list(names(executive))}.`,
+    title: 'Car Rental Dubai with Driver | Chauffeur | Najd',
+    description: 'Car rental in Dubai with driver: Mercedes S-Class, BMW 7 Series, Cadillac Escalade and Range Rover, from a company licensed since 2002.',
+    h1: 'Car Rental with Driver in Dubai',
+    lead: `Rent a car with a driver in Dubai. Najd Rent a Car provides chauffeur-driven cars for executives, visiting guests, delegations and events. The chauffeur fleet includes ${list(names(executive))}.`,
     cars: executive,
     listHeading: 'Cars available with a chauffeur',
     sections: [
@@ -426,7 +426,7 @@ export const CATEGORIES: CategoryPage[] = [
     slug: 'rent-a-car-dubai-tourists',
     navLabel: 'For tourists',
     title: 'Rent a Car in Dubai as a Tourist | Najd Rent a Car',
-    description: `Rent a car as a tourist in Dubai with Najd. Check documents, delivery and vehicle choice: monthly economy rentals and daily luxury options.`,
+    description: `Rent a car as a tourist in Dubai with Najd. Check documents, free Dubai delivery and vehicle choice: monthly economy rentals and daily luxury options.`,
     h1: 'Rent a Car in Dubai as a Tourist',
     lead: `Visitors should confirm licence eligibility and documents before choosing a rental. Our luxury range has daily and weekly options for short visits; economy cars and standard SUVs are listed on monthly and long-term terms for extended stays.`,
     cars: tourist,
@@ -452,7 +452,7 @@ export const CATEGORIES: CategoryPage[] = [
       heading: 'Tourist rental checklist',
       items: [
         'Passport, entry stamp or visa page, and your driving licence. Bring the originals.',
-        'Where you want the car. We deliver, so give us your hotel or address and arrival time.',
+        'Where you want the car. Delivery is free anywhere in Dubai, so give us your hotel or address and arrival time.',
         'An International Driving Permit if your licence country requires one.',
         'The deposit amount and the method of payment accepted for it.',
         'How long after you leave the UAE the deposit is released, since fines can arrive late.',
@@ -467,7 +467,7 @@ export const CATEGORIES: CategoryPage[] = [
       },
       {
         q: 'Can you deliver the car to my hotel?',
-        a: 'Najd delivers cars. Send us your hotel name, dates and arrival time and we will confirm the delivery time and any charge before you book.',
+        a: 'Yes, and delivery is free anywhere in Dubai. Send us your hotel name, dates and arrival time and we will confirm the delivery time before you book.',
       },
       {
         q: 'Can I drive a Dubai rental car to Abu Dhabi?',
@@ -832,7 +832,7 @@ export const CATEGORIES: CategoryPage[] = [
     checklist: {
       heading: 'Before you come to collect a car',
       items: [
-        'Message us first with the car and dates you want, and say if you would prefer delivery.',
+        'Message us first with the car and dates you want, and say if you want free delivery anywhere in Dubai.',
         'Bring your original licence and ID documents.',
         'Ask what deposit applies and how you can pay it.',
         'Allow time for a walk-around inspection and photos at handover.',
@@ -849,7 +849,7 @@ export const CATEGORIES: CategoryPage[] = [
       },
       {
         q: 'Do I have to collect the car from Al Quoz?',
-        a: 'No. You can collect it from our office or ask us to deliver it to your home, office or hotel.',
+        a: 'No. You can collect it from our office or have it delivered free to your home, office or hotel anywhere in Dubai.',
       },
       {
         q: 'How do I contact Najd Rent a Car?',
@@ -883,7 +883,7 @@ export const CATEGORIES: CategoryPage[] = [
       {
         heading: 'How booking works',
         paragraphs: [
-          `There is no online form to fill in. Open the car you want, then call or WhatsApp ${BUSINESS.phoneDisplay} with your dates. We confirm availability and the rate, tell you which documents to send, and arrange collection from our Al Quoz office or delivery to you.`,
+          `There is no online form to fill in. Open the car you want, then call or WhatsApp ${BUSINESS.phoneDisplay} with your dates. We confirm availability and the rate, tell you which documents to send, and arrange collection from our Al Quoz office or free delivery to you in Dubai.`,
         ],
       },
     ],
@@ -900,7 +900,7 @@ export const CATEGORIES: CategoryPage[] = [
     faqs: [
       {
         q: 'Where can I rent a luxury car for one day in Dubai?',
-        a: `Najd Rent a Car rents luxury and premium cars by the day from ${fromRate(luxury, 'day')}. The company has operated in Dubai since ${BUSINESS.foundingYear} under commercial licence ${BUSINESS.licenceNumber}, and it delivers.`,
+        a: `Najd Rent a Car rents luxury and premium cars by the day from ${fromRate(luxury, 'day')}. The company has operated in Dubai since ${BUSINESS.foundingYear} under commercial licence ${BUSINESS.licenceNumber}, and it delivers free anywhere in Dubai.`,
       },
       {
         q: 'How much is a Range Rover per day in Dubai?',
@@ -1069,6 +1069,236 @@ const EXTRA_GUIDES: Record<string, string[]> = {
   'family-car-rental-dubai': ['best-7-seater-to-rent-in-dubai'],
   'car-rental-al-quoz': ['replacement-car-rental-dubai', 'how-to-choose-a-car-rental-company-in-dubai'],
 };
+// Pages built around search queries (docs/keyword-research-2026-12-14.md).
+const weekly = CARS.filter((c) => c.rates?.week).sort((a, b) => a.rates!.week! - b.rates!.week!);
+const longTerm = carsWithRates().filter((c) => c.rates!.longTerm).sort((a, b) => a.rates!.longTerm! - b.rates!.longTerm!);
+const fiveSeat = CARS.filter((c) => c.seats === 5);
+const fiveSeatPriced = fiveSeat.filter((c) => c.rates);
+const latestYear = (c: Car) => Math.max(c.modelYear ?? 0, ...(c.variants?.map((v) => v.year) ?? []));
+const newer = CARS.filter((c) => latestYear(c) >= 2025).sort((a, b) => latestYear(b) - latestYear(a));
+const delivered = pick('nissan-sunny', 'mitsubishi-asx', 'mitsubishi-xpander', 'audi-a6', 'range-rover-vogue', 'cadillac-escalade');
+const withYear = (cars: Car[]) => cars.map((c) => `${c.brand} ${c.model} ${latestYear(c)}`);
+const lowestLongTerm = aed(longTerm[0].rates!.longTerm!);
+
+CATEGORIES.push(
+  {
+    slug: 'car-rental-with-delivery',
+    navLabel: 'Delivery',
+    title: 'Car Rental in Dubai with Free Delivery | Najd',
+    description: 'Rent a car in Dubai with free delivery anywhere in the city, to your home, office or hotel. Choose your car and time on WhatsApp.',
+    h1: 'Rent a Car in Dubai with Free Delivery',
+    lead: 'Najd delivers your rental car free anywhere in Dubai. Send your address, dates and preferred time on WhatsApp and we confirm the handover. You can also collect from our office in Al Quoz.',
+    cars: delivered,
+    listHeading: 'Popular cars to have delivered',
+    sections: [
+      {
+        heading: 'How a delivery booking works',
+        paragraphs: [
+          'Choose a car, then message us the address, the date and the time you want it. We reply with availability, the rate and the handover time. Nothing is booked until you agree.',
+          'At the handover, keep your driving licence and identity documents ready, walk around the car, photograph any marks, and check the fuel level and mileage before you sign.',
+        ],
+      },
+      {
+        heading: 'Where is delivery free?',
+        paragraphs: [
+          'Anywhere in Dubai: homes, offices, hotels and residences. If you need the car outside Dubai, ask us first. If you also want us to collect it at the end, say so when you book and we will confirm the arrangement.',
+        ],
+      },
+    ],
+    checklist: {
+      heading: 'What to send us for a delivery',
+      items: [
+        'The full address, with building or hotel name and a contact number.',
+        'The date and the time window you can be there for the handover.',
+        'Who will sign for the car, since that person needs their documents with them.',
+        'Whether you also want the car collected at the end, and from which address.',
+      ],
+    },
+    faqs: [
+      {
+        q: 'Can Najd bring a rental car to my hotel?',
+        a: 'Yes, and it is free anywhere in Dubai. Send us the hotel name and your arrival time and we will confirm the timing.',
+      },
+      {
+        q: 'Can I get a car delivered on the same day?',
+        a: `It depends on the car and the time you ask. Our office hours are ${HOURS_SENTENCE}, so message as early as you can.`,
+      },
+      {
+        q: 'Do you deliver to Dubai airport?',
+        a: 'Delivery is free anywhere in Dubai. Send your flight number, terminal and arrival time so we can confirm where to meet you.',
+      },
+    ],
+    related: ['rent-a-car-dubai-tourists', 'daily-car-rental-dubai', 'monthly-car-rental-dubai', 'chauffeur-service-dubai'],
+    guides: ['car-rental-with-delivery-dubai', 'rental-car-pickup-and-return-checklist'],
+  },
+  {
+    slug: 'weekly-car-rental-dubai',
+    navLabel: 'Weekly rental',
+    title: 'Weekly Car Rental Dubai with Published Rates | Najd',
+    description: `Weekly car rental in Dubai from ${aed(weekly[0].rates!.week!)} a week: ${list(names(weekly))}.`,
+    h1: 'Weekly Car Rental in Dubai',
+    lead: `We publish weekly rates for ${weekly.length} cars, starting at ${aed(weekly[0].rates!.week!)} for the ${weekly[0].brand} ${weekly[0].model}. For economy cars and compact SUVs we publish monthly rates, so compare those if your stay is close to a month.`,
+    cars: weekly,
+    listHeading: 'Cars with a weekly rate',
+    showRateTable: true,
+    sections: [
+      {
+        heading: 'When a week is the right term',
+        paragraphs: [
+          'A weekly rate suits a visit with several days of driving: a family holiday, a run of client meetings or a wedding week. Compare it with the daily rate multiplied by the number of days you need, and with the monthly rate if your plans may stretch.',
+          'Say the exact pickup and return times when you ask for a quote, because an extra few hours can change how the rental is counted.',
+        ],
+      },
+    ],
+    checklist: {
+      heading: 'Check these before booking by the week',
+      items: [
+        'How many kilometres the week includes and the price of each extra one.',
+        'What time the car is due back on the seventh day.',
+        'The deposit and insurance excess for the car you picked.',
+        'What it costs to extend for a few more days.',
+      ],
+    },
+    faqs: [
+      {
+        q: 'How much is it to rent a car for a week in Dubai?',
+        a: `Our published weekly rates are: ${list(weekly.map((c) => `${c.brand} ${c.model} ${aed(c.rates!.week!)}`))}.`,
+      },
+      {
+        q: 'Do you have weekly economy car rental?',
+        a: 'We do not publish weekly economy rates. Message us your dates and we will say what is available.',
+      },
+    ],
+    related: ['daily-car-rental-dubai', 'monthly-car-rental-dubai', 'luxury-car-rental-dubai', 'car-rental-with-delivery'],
+    guides: ['daily-weekly-monthly-car-rental'],
+  },
+  {
+    slug: 'long-term-car-rental',
+    navLabel: 'Long term rental',
+    title: 'Long Term Car Rental Dubai, 5+ Months | Najd',
+    description: `Long term car rental in Dubai from ${lowestLongTerm} a month on 5+ month terms. Economy cars, SUVs and executive models from a company licensed since 2002.`,
+    h1: 'Long Term Car Rental in Dubai: 5+ Month Rates',
+    lead: `Keep a car for five months or more and the monthly price drops. Long term rates start at ${lowestLongTerm} a month, and ${longTerm.length} of our listed cars have one.`,
+    cars: longTerm,
+    listHeading: 'Cars with a 5+ month rate',
+    showRateTable: true,
+    sections: [
+      {
+        heading: 'Long term rental or a lease?',
+        paragraphs: [
+          'The rates here are for renting by the month with a commitment of five months or more. They are not a lease that ends with you owning the car. If you are comparing with a lease offer, compare the included kilometres, servicing, insurance and what it costs to leave early.',
+        ],
+      },
+      {
+        heading: 'Who takes a car for several months',
+        paragraphs: [
+          'Residents waiting to buy, families on a long visit, and companies covering a project are the usual cases. A fixed monthly charge keeps the budget simple, and you avoid selling a car when you leave.',
+        ],
+      },
+    ],
+    checklist: {
+      heading: 'Agree these before a long rental',
+      items: [
+        'The minimum term and the charge if you hand the car back sooner.',
+        'When servicing is due and whether you get a replacement car.',
+        'The mileage allowance for each month.',
+        'How tolls and fines are invoiced over the term.',
+      ],
+    },
+    faqs: [
+      {
+        q: 'What is the cheapest long term car rental at Najd?',
+        a: `The lowest 5+ month rate is ${lowestLongTerm} a month, for the ${longTerm[0].brand} ${longTerm[0].model}.`,
+      },
+      {
+        q: 'Can companies rent several cars long term?',
+        a: 'Yes. We handle corporate rentals with several vehicles under one account. Send us the number of cars and the period.',
+      },
+    ],
+    related: ['monthly-car-rental-dubai', 'quarterly-car-rental-dubai', 'yearly-car-rental-dubai', 'corporate-car-rental-dubai'],
+    guides: ['long-term-car-rental-dubai', 'rent-vs-buy-car-dubai'],
+  },
+  {
+    slug: '5-seater-car-rental-dubai',
+    navLabel: '5 seater cars',
+    title: '5 Seater Car Rental Dubai | Najd Rent a Car',
+    description: 'Rent a 5 seater car in Dubai: economy sedans, compact SUVs and luxury models. See published rates and pick by boot space.',
+    h1: '5 Seater Car Rental in Dubai',
+    lead: `Choose from ${fiveSeat.length} five seat models: ${list(fiveSeatPriced.map(carName))} have published rates, and the rest are quoted on request.`,
+    cars: fiveSeat,
+    listHeading: 'Five seat cars',
+    sections: [
+      {
+        heading: 'Choosing between a sedan and a compact SUV',
+        paragraphs: [
+          'A sedan such as the Sunny or Attrage keeps luggage in a closed boot and costs less each month. A compact SUV such as the Kicks or ASX sits higher and is easier to get in and out of, with a hatch for bulky items.',
+          'Five seats means five adults can travel legally, not that five adults and five large suitcases will fit. If you are collecting people from a flight, count the bags first.',
+        ],
+      },
+    ],
+    checklist: {
+      heading: 'Before you choose a five seater',
+      items: [
+        'How many large suitcases you need to carry.',
+        'Whether you need child seats, which take up rear seat width.',
+        'The model year of the car offered to you.',
+        'The deposit and included kilometres for that model.',
+      ],
+    },
+    faqs: [
+      {
+        q: 'I need six seats. What should I book?',
+        a: 'Book a seven seater, such as the Outlander or Xpander, so that six people have their own seat and belt.',
+      },
+      {
+        q: 'Which 5 seater is cheapest to rent?',
+        a: 'The Mitsubishi Attrage has our lowest published monthly price among five seat cars.',
+      },
+    ],
+    related: ['economy-car-rental-dubai', 'suv-rental-dubai', '7-seater-car-rental-dubai', 'family-car-rental-dubai'],
+    guides: ['which-car-to-rent-in-dubai'],
+  },
+  {
+    slug: 'new-car-rental-dubai',
+    navLabel: 'Newer models',
+    title: 'New Cars for Rent in Dubai, 2025 and Newer | Najd',
+    description: 'New model cars for rent in Dubai: see which cars in our list are 2025 model year or newer, with published monthly rates.',
+    h1: 'New Model Cars for Rent in Dubai',
+    lead: `These cars are listed as 2025 model year or newer: ${list(withYear(newer))}.`,
+    cars: newer,
+    listHeading: '2025 and newer models',
+    sections: [
+      {
+        heading: 'Model year and brand new are not the same',
+        paragraphs: [
+          'A recent model year tells you the design and equipment generation. It does not tell you the car has never been driven. If that matters to you, ask for the odometer reading and recent photos of the actual car before you confirm.',
+          'Some models in our list are offered in more than one year at different prices, so check which year your quote is for.',
+        ],
+      },
+    ],
+    checklist: {
+      heading: 'Ask before booking a newer car',
+      items: [
+        'The exact model year and trim being quoted.',
+        'The odometer reading and photos of the car.',
+        'Which features you need, such as parking sensors or phone connection.',
+        'The deposit and insurance excess for that model.',
+      ],
+    },
+    faqs: [
+      {
+        q: 'Do you rent 2027 models?',
+        a: `${list(withYear(newer.filter((c) => latestYear(c) === 2027)))} are listed as 2027 models. Ask us to confirm availability for your dates.`,
+      },
+    ],
+    related: ['suv-rental-dubai', 'economy-car-rental-dubai', 'monthly-car-rental-dubai', 'family-car-rental-dubai'],
+    guides: ['which-car-to-rent-in-dubai'],
+  },
+);
+CATEGORIES.find((c) => c.slug === 'monthly-car-rental-dubai')!.related.push('long-term-car-rental');
+CATEGORIES.find((c) => c.slug === 'daily-car-rental-dubai')!.related.push('weekly-car-rental-dubai', 'car-rental-with-delivery');
+CATEGORIES.find((c) => c.slug === 'suv-rental-dubai')!.related.push('5-seater-car-rental-dubai', 'new-car-rental-dubai');
+
 for (const category of CATEGORIES) category.guides.push(...(EXTRA_GUIDES[category.slug] ?? []));
 
 export const TERM_CATEGORY_SLUGS = [
