@@ -102,6 +102,7 @@ export const HomePage: React.FC = () => {
           <H2>Find your kind of rental</H2>
           <LinkCards
             links={[
+              { href: '/new-car-rental-dubai/', label: 'Brand new cars for rent', note: 'Magnite, Destinator and economy cars' },
               { href: '/business-car-rental/', label: 'Business car rental by industry', note: 'Real estate, travel, hotels and more' },
               { href: '/occasions/', label: 'Seasons and occasions', note: 'Summer, weddings, Eid, road trips' },
               { href: '/visitors/', label: 'Visitors by country', note: 'Licence rules and pages in your language' },
