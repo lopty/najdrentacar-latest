@@ -134,13 +134,14 @@ export const CARS: Car[] = [
     bodyType: 'SUV',
     transmission: 'Automatic',
     seats: 5,
+    rates: {"month":2000},
     tags: ['suv', 'family'],
     summary:
       'The Nissan Magnite is a small five seat automatic SUV, under four metres long, that suits city driving and tight parking.',
     about: [
       'The Nissan Magnite is the smallest SUV in the Nissan range here. Current UAE versions use a 1.0 litre turbocharged petrol engine of about 100 horsepower with a CVT automatic gearbox, so it is light on fuel and easy to drive in stop and start traffic.',
       'Choose the Magnite if you like an SUV seating position but want something shorter than a Kicks or ASX for narrow parking bays. It seats five, though three adults in the back will be snug on a long drive. Equipment differs between trim levels, so ask which one is being offered.',
-      'The photo on this page shows a Nissan Kicks for illustration. Ask us for photos of the actual Magnite and the current rate for your dates before you book.',
+      'The photo on this page shows a Nissan Kicks for illustration. Ask us for photos of the actual Magnite and the current availability for your dates before you book.',
     ],
     suits: ['Singles and couples', 'Small families in the city', 'First visits where parking is a worry'],
   },
