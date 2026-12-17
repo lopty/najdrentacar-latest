@@ -1,6 +1,8 @@
 // Pages for particular renters: businesses by industry, seasons and occasions, and visitors by country.
 // Only verified facts. Each page needs its own wording (scripts/audit.mjs fails repeated text).
 
+import { OFFER_ENTRIES } from './offerEntries';
+
 export interface AudiencePage {
   path: string;
   navLabel: string;
@@ -26,7 +28,7 @@ export interface Hub {
   groups: { heading: string; links: { href: string; label: string }[] }[];
 }
 
-type Entry = [
+export type Entry = [
   slug: string, navLabel: string, title: string, description: string, h1: string, lead: string,
   cars: string, sections: [string, ...string[]][], checklist: [string, ...string[]], faqs: [string, string][], related: string[],
 ];
@@ -177,6 +179,7 @@ export const OCCASION_PAGES: AudiencePage[] = ([
     ['Show week checklist', 'Venue parking arrangements and costs.', 'Dates including set up day.', 'Who in your team is allowed to drive.'],
     [['Can I rent just for the show days?', 'Yes for models with daily or weekly rates. Ask us about the others.']],
     ['/business-car-rental/events/', '/weekly-car-rental-dubai/', '/occasions/autumn/']],
+  ...OFFER_ENTRIES,
 ] as Entry[]).map(build('/occasions/'));
 
 export const VISITOR_PAGES: AudiencePage[] = ([
